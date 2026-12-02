@@ -4,7 +4,7 @@ A NeoForge 1.21.1 server-side patch for [Guard Villagers](https://www.curseforge
 
 ## Behavior
 
-- Only cancels damage to **players** from **projectiles** shot by `guardvillagers:guard`.
+- Projectiles shot by `guardvillagers:guard` pass through **players** (no damage, no bounce) and keep flying toward the real target.
 - Shots at a player the guard is targeting (bad reputation, hit a villager) still land.
 - Nothing else changes: guards still hurt mobs, and melee hits are untouched.
 
