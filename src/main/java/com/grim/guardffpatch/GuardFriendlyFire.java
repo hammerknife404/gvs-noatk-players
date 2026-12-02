@@ -12,11 +12,14 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import org.jetbrains.annotations.Nullable;
 
 @EventBusSubscriber(modid = GuardFFPatch.MODID)
-public class GuardFriendlyFire {
+public final class GuardFriendlyFire {
     private static final ResourceLocation GUARD =
             ResourceLocation.fromNamespaceAndPath("guardvillagers", "guard");
+
+    private GuardFriendlyFire() {}
 
     /**
      * Stray guard projectiles pass through players instead of hitting them.
@@ -37,15 +40,15 @@ public class GuardFriendlyFire {
     public static void onIncomingDamage(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof Player player)) return;
 
-        DamageSource src = event.getSource();
-        if (!(src.getDirectEntity() instanceof Projectile)) return;
+        DamageSource source = event.getSource();
+        if (!(source.getDirectEntity() instanceof Projectile)) return;
 
-        if (isStrayGuardShot(src.getEntity(), player)) {
+        if (isStrayGuardShot(source.getEntity(), player)) {
             event.setCanceled(true);
         }
     }
 
-    private static boolean isStrayGuardShot(Entity shooter, Player player) {
+    private static boolean isStrayGuardShot(@Nullable Entity shooter, Player player) {
         if (shooter == null || !GUARD.equals(BuiltInRegistries.ENTITY_TYPE.getKey(shooter.getType()))) return false;
         // Let intentional shots through (e.g. reputation-based aggro)
         return !(shooter instanceof Mob mob && mob.getTarget() == player);
